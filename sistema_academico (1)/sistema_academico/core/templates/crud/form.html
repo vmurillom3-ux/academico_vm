@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-7">
+<h1 class="h3 mb-3">{{ titulo }}</h1>
+{% if object and object.matricula %}<p class="text-muted">{{ object.matricula }}</p>{% endif %}
+<div class="card shadow-sm"><div class="card-body p-4">
+<form method="post" novalidate>{% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+  {% for campo in form %}
+    <div class="mb-3">
+      <label class="form-label" for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+      {{ campo }}
+      {% if campo.help_text %}<div class="form-text">{{ campo.help_text }}</div>{% endif %}
+      {% for e in campo.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+    </div>
+  {% endfor %}
+  <button class="btn btn-marino">Guardar cambios</button>
+  <a class="btn btn-link" href="{{ volver }}">Cancelar</a>
+</form></div></div></div></div>
+{% endblock %}

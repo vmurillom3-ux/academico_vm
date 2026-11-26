@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">{{ titulo }}</h1>
+  {% if crear %}<a class="btn btn-marino" href="{{ crear }}">Nuevo {{ singular|lower }}</a>{% endif %}
+</div>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-sm-8 col-md-5"><input class="form-control" type="search" name="q" value="{{ q }}" placeholder="Buscar en {{ titulo|lower }}"></div>
+  <div class="col-auto"><button class="btn btn-outline-secondary">Buscar</button>
+    {% if q %}<a class="btn btn-link" href="?">Limpiar</a>{% endif %}</div>
+</form>
+<div class="card shadow-sm"><div class="table-responsive">
+<table class="table table-hover align-middle mb-0">
+  <thead class="table-light"><tr>{% for h in encabezados %}<th>{{ h }}</th>{% endfor %}<th class="text-end">Acciones</th></tr></thead>
+  <tbody>
+  {% for fila in filas %}
+    <tr>
+      {% for v in fila.valores %}
+        <td>{% if v == "Aprobado" %}<span class="badge text-bg-success">{{ v }}</span>
+            {% elif v == "Reprobado" %}<span class="badge text-bg-danger">{{ v }}</span>
+            {% else %}{{ v }}{% endif %}</td>
+      {% endfor %}
+      <td class="text-end text-nowrap">
+        {% if base == "estudiante" %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'kardex' fila.obj.pk %}">Historial</a>{% endif %}
+        <a class="btn btn-sm btn-outline-primary" href="{{ fila.editar }}">Editar</a>
+        {% if fila.eliminar %}<a class="btn btn-sm btn-outline-danger" href="{{ fila.eliminar }}">Eliminar</a>{% endif %}
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="{{ encabezados|length|add:1 }}" class="text-center text-muted py-4">
+      No hay registros{% if q %} que coincidan con «{{ q }}»{% endif %}.{% if crear %} Crea el primero con «Nuevo {{ singular|lower }}».{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div></div>
+{% if is_paginated %}
+<nav class="mt-3"><ul class="pagination">
+  {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&q={{ q }}">Anterior</a></li>{% endif %}
+  <li class="page-item disabled"><span class="page-link">Página {{ page_obj.number }} de {{ paginator.num_pages }}</span></li>
+  {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&q={{ q }}">Siguiente</a></li>{% endif %}
+</ul></nav>
+{% endif %}
+{% endblock %}

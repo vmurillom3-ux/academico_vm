@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Reporte de calificaciones{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Reporte de calificaciones</h1>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md-5"><select class="form-select" name="asignatura" aria-label="Asignatura">
+    <option value="">Todas las asignaturas</option>
+    {% for a in asignaturas %}<option value="{{ a.pk }}" {% if asignatura_sel == a.pk|stringformat:"s" %}selected{% endif %}>{{ a }}</option>{% endfor %}
+  </select></div>
+  <div class="col-md-3"><input class="form-control" name="periodo" value="{{ periodo }}" placeholder="Periodo, ej. 2026-2"></div>
+  <div class="col-auto"><button class="btn btn-marino">Consultar</button>
+    <a class="btn btn-outline-secondary" href="?asignatura={{ asignatura_sel }}&periodo={{ periodo }}&export=csv">Descargar CSV</a></div>
+</form>
+<div class="row g-3 mb-3">
+  <div class="col-6 col-md-3"><div class="card shadow-sm"><div class="card-body"><div class="cifra">{{ total }}</div>Registros</div></div></div>
+  <div class="col-6 col-md-3"><div class="card shadow-sm"><div class="card-body"><div class="cifra">{{ aprobados }}</div>Aprobados</div></div></div>
+  <div class="col-6 col-md-3"><div class="card shadow-sm"><div class="card-body"><div class="cifra">{{ reprobados }}</div>Reprobados</div></div></div>
+  <div class="col-6 col-md-3"><div class="card shadow-sm"><div class="card-body"><div class="cifra">{{ promedio_general|default_if_none:"-" }}</div>Promedio general</div></div></div>
+</div>
+<div class="card shadow-sm"><div class="table-responsive"><table class="table table-hover mb-0">
+  <thead class="table-light"><tr><th>Estudiante</th><th>Asignatura</th><th>Periodo</th><th>P1</th><th>P2</th><th>Examen</th><th>Promedio</th><th>Estado</th></tr></thead>
+  {% for c in califs %}<tr><td>{{ c.matricula.estudiante }}</td><td>{{ c.matricula.asignatura }}</td><td>{{ c.matricula.periodo }}</td>
+    <td>{{ c.nota1 }}</td><td>{{ c.nota2 }}</td><td>{{ c.examen }}</td><td><strong>{{ c.promedio }}</strong></td>
+    <td><span class="badge text-bg-{% if c.estado == 'Aprobado' %}success{% else %}danger{% endif %}">{{ c.estado }}</span></td></tr>
+  {% empty %}<tr><td colspan="8" class="text-center text-muted py-4">No hay calificaciones con esos filtros.</td></tr>{% endfor %}
+</table></div></div>
+{% endblock %}

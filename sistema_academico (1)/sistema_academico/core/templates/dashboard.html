@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-4">Resumen académico</h1>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3"><a class="text-decoration-none" href="{% url 'estudiante_list' %}"><div class="card shadow-sm"><div class="card-body"><div class="cifra">{{ n_estudiantes }}</div>Estudiantes</div></div></a></div>
+  <div class="col-6 col-lg-3"><a class="text-decoration-none" href="{% url 'docente_list' %}"><div class="card shadow-sm"><div class="card-body"><div class="cifra">{{ n_docentes }}</div>Docentes</div></div></a></div>
+  <div class="col-6 col-lg-3"><a class="text-decoration-none" href="{% url 'asignatura_list' %}"><div class="card shadow-sm"><div class="card-body"><div class="cifra">{{ n_asignaturas }}</div>Asignaturas</div></div></a></div>
+  <div class="col-6 col-lg-3"><a class="text-decoration-none" href="{% url 'matricula_list' %}"><div class="card shadow-sm"><div class="card-body"><div class="cifra">{{ n_matriculas }}</div>Matrículas</div></div></a></div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-7"><div class="card shadow-sm"><div class="card-header bg-white fw-semibold">Mejores promedios</div>
+    <table class="table mb-0">
+      <thead><tr><th>Estudiante</th><th>Asignatura</th><th class="text-end">Promedio</th></tr></thead>
+      {% for c in mejores %}<tr><td>{{ c.matricula.estudiante }}</td><td>{{ c.matricula.asignatura.nombre }}</td><td class="text-end">{{ c.promedio }}</td></tr>
+      {% empty %}<tr><td colspan="3" class="text-muted">Aún no hay calificaciones registradas.</td></tr>{% endfor %}
+    </table></div></div>
+  <div class="col-lg-5"><div class="card shadow-sm"><div class="card-header bg-white fw-semibold">Estado de las matrículas</div>
+    <div class="card-body"><p class="mb-1"><span class="badge text-bg-success">{{ aprobados }}</span> aprobadas</p>
+    <p class="mb-0"><span class="badge text-bg-danger">{{ reprobados }}</span> reprobadas o sin notas</p></div></div></div>
+</div>
+{% endblock %}
